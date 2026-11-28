@@ -1,0 +1,5 @@
+# Static site: no dependencies and no build step.
+# These settings override the dashboard's "npm run build" / "dist" build settings.
+[build]
+  publish = "."
+  command = "echo 'Static site - no build step'"
