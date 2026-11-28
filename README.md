@@ -30,3 +30,7 @@ All copy is written directly in `index.html`:
 - Magnetic buttons, pointer-repelled particle field, scrolling statement reveal
 - Work filter and lightbox
 - Reduced motion: animations are turned off for users who prefer it
+
+## Netlify
+netlify.toml and package.json are set to: build command `npm run build`, publish directory `dist`.
+`npm run build` copies index.html and assets/ into dist/ with no dependencies to install.
