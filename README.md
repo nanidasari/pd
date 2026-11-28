@@ -1,36 +1,31 @@
-# Pixcel Studios — website
+# Pixcel Studios — website with Decap CMS
 
-A static, dependency-free site (HTML, CSS, vanilla JS). No build step.
+Pages: `index.html` (home: hero, services, work, statement, kind words, team, contact) and `about.html` (about and founder).
+Everything on both pages is filled from the JSON files in `content/`.
 
-## Run locally
-Open `index.html` in a browser, or serve the folder:
+## Editing content
+Open `/admin/` on the live site and log in with Netlify Identity.
+- **Portfolio, Testimonials, Services, Team**: add, edit or delete entries.
+- **Pages**: Home page and About page text.
+- **Global Settings**: studio name, email, social links, footer, SEO, favicon.
 
-    python3 -m http.server 8000
+Publish in the CMS. Netlify rebuilds the site (about 1 minute), then the change is live.
 
-## Deploy
-Upload the whole folder to any static host (Netlify drop, GitHub Pages, Vercel, etc.).
+## One-time Netlify setup
+1. Deploy the repo from GitHub (continuous deployment, not drag-and-drop).
+2. Site settings → Identity → **Enable Identity**.
+3. Identity → Services → **Enable Git Gateway**.
+4. Identity → Invite users (the people who should edit content).
 
-## Edit content
-All copy is written directly in `index.html`:
-- Services, work, testimonials, team: the cards in their sections.
-- Project details (shown in the lightbox): the `<template>` inside each `.project` button.
-- Contact email: search for `pixcelbussiness@gmail.com`.
-- Social links: the footer.
+## Local preview
+    npm run build
+    cd dist && python3 -m http.server 8000
+Then open http://localhost:8000 (the CMS needs the live site and Netlify Identity).
+
+## Build
+`netlify.toml` and `package.json` run `npm run build` (`scripts/build.mjs`) and publish `dist/`.
+The build uses only Node's built-in modules, so it needs no install step.
 
 ## Images
-- `assets/work/` project images (`nova-coffee.svg` is the original placeholder graphic)
-- `assets/team/` founder and team photos
-- `assets/logo/` logo and favicon
-
-## Interactions
-- Custom cursor, pointer-follow glow and click ripple (mouse users only)
-- Mouse-driven depth on hero layers, orb and frames
-- Scroll parallax on images, hero copy and CTA glow
-- 3D tilt and spotlight on cards
-- Magnetic buttons, pointer-repelled particle field, scrolling statement reveal
-- Work filter and lightbox
-- Reduced motion: animations are turned off for users who prefer it
-
-## Netlify
-netlify.toml and package.json are set to: build command `npm run build`, publish directory `dist`.
-`npm run build` copies index.html and assets/ into dist/ with no dependencies to install.
+Upload images through the CMS; they are stored in `assets/uploads/`.
+Existing project, team and logo images are in `assets/work/`, `assets/team/` and `assets/logo/`.

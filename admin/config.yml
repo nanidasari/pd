@@ -1,0 +1,116 @@
+# Decap CMS configuration. Content is stored as JSON in /content and
+# rebuilt into the public site by Netlify on every publish.
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+site_url: /
+display_url: /
+logo_url: /assets/logo/favicon.png
+
+collections:
+  - name: "portfolio"
+    label: "Portfolio"
+    folder: "content/portfolio"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    extension: "json"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Category", name: "category", widget: "select", options: ["Branding", "Packaging", "Social Media", "Art Direction", "Campaign Design", "Presentation & Pitch Decks"] }
+      - { label: "Tag", name: "tag", widget: "string", required: false }
+      - { label: "Cover Image", name: "image", widget: "image" }
+      - { label: "Description", name: "body", widget: "markdown", required: false }
+
+  - name: "testimonials"
+    label: "Testimonials"
+    folder: "content/testimonials"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    extension: "json"
+    fields:
+      - { label: "Client Name", name: "name", widget: "string" }
+      - { label: "Role / Company", name: "role", widget: "string" }
+      - { label: "Quote", name: "quote", widget: "text" }
+
+  - name: "services"
+    label: "Services"
+    folder: "content/services"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    extension: "json"
+    fields:
+      - { label: "Service Name", name: "title", widget: "string" }
+      - { label: "Number", name: "number", widget: "string", hint: "Controls the order, e.g. 01, 02" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Icon", name: "icon", widget: "select", options: ["branding", "packaging", "social", "art-direction", "campaign", "presentation"] }
+      - { label: "Enabled", name: "enabled", widget: "boolean", default: true }
+
+  - name: "team"
+    label: "Team"
+    folder: "content/team"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    extension: "json"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Role", name: "role", widget: "string" }
+      - { label: "Bio", name: "bio", widget: "text", required: false }
+      - { label: "Photo", name: "image", widget: "image", required: false }
+      - { label: "Enabled", name: "enabled", widget: "boolean", default: true }
+
+  - name: "pages"
+    label: "Pages"
+    format: "json"
+    extension: "json"
+    files:
+      - file: "content/pages/home.json"
+        label: "Home Page"
+        name: "home"
+        fields:
+          - { label: "Hero Eyebrow", name: "hero_eyebrow", widget: "string" }
+          - { label: "Hero Title", name: "hero_title", widget: "string", hint: "The last two words are styled in the gradient" }
+          - { label: "Hero Description", name: "hero_description", widget: "text" }
+          - { label: "Statement", name: "statement", widget: "text" }
+          - { label: "CTA Title", name: "cta_title", widget: "string" }
+          - { label: "CTA Email", name: "cta_email", widget: "string" }
+      - file: "content/pages/about.json"
+        label: "About Page"
+        name: "about"
+        fields:
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Title", name: "title", widget: "string", hint: "The last three words are styled in the gradient" }
+          - { label: "Intro", name: "intro", widget: "text" }
+          - { label: "Studio Heading", name: "studio_heading", widget: "string" }
+          - { label: "Studio Paragraph 1", name: "paragraph_1", widget: "text" }
+          - { label: "Studio Paragraph 2", name: "paragraph_2", widget: "text" }
+          - { label: "Founder Name", name: "founder_name", widget: "string" }
+          - { label: "Founder Role", name: "founder_role", widget: "string" }
+          - { label: "Founder Bio", name: "founder_bio", widget: "text" }
+          - { label: "Founder Photo", name: "founder_photo", widget: "image", required: false }
+
+  - name: "settings"
+    label: "Global Settings"
+    format: "json"
+    extension: "json"
+    files:
+      - file: "content/settings.json"
+        label: "Global Settings"
+        name: "global"
+        fields:
+          - { label: "Studio Name", name: "studio_name", widget: "string" }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Instagram", name: "instagram", widget: "string" }
+          - { label: "Behance", name: "behance", widget: "string" }
+          - { label: "LinkedIn", name: "linkedin", widget: "string" }
+          - { label: "Footer Line", name: "footer_line", widget: "text" }
+          - { label: "SEO Title", name: "seo_title", widget: "string" }
+          - { label: "SEO Description", name: "seo_description", widget: "text" }
+          - { label: "Favicon", name: "favicon", widget: "image", required: false }
